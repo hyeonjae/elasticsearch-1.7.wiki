@@ -149,8 +149,30 @@ caret(`^`)으로 필드마다 각각 가중치(boost)를 부여할 수 있다. �
 }
 ```
 
+type을 지정할 수 있는데, 종류는 다음과 같다.
+ - best_fields (default)
+ - most_fields
+ - cross_fields
+ - phrase
+ - phrase_prefix
 
-
+```json
+{
+  "multi_match" : {
+    "query":      "Will Smith",
+    "type":       "best_fields",
+    "fields":     [ "first_name", "last_name" ],
+    "operator":   "and" 
+  }
+}
+```
+위처럼 검색할 경우 'best_fields'는 다음과 같이 동작한다.
+"first_name" 필드에서 'Will'이 있으면서, 'Smith'가 있는 document를 찾는다.
+그리고 "last_name" 필드에서도 'Will'이 있으면서, 'Smith'가 있는 document를 찾는다.
+하지만 의도는 그게 아니다.
+"first_name" 필드에서 'Will'이 있으면서, "last_name" 필드에 'Smith'가 있거나
+"last_name" 필드에서 'Will'이 있으면서, "last_name" 필드에 'Smith'가 있는 document를 찾고 싶은 경우
+'best_fields' 대신 'cross_fields'를 사용한다.
 
 ##### Bool Query
 ##### Boosting Query
