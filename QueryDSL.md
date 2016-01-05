@@ -9,9 +9,9 @@ Query는 캐싱하지 않고, Filter는 캐싱한다.
 ### Queries
 풀 텍스트 검색을 하는경우, 혹은 스코어값이 필요한 경우 Filter 대신 Query를 사용하면 된다.
 
-- Match Query
-- Multi Match Query
-- Bool Query
+- [Match Query](https://github.com/hyeonjae/elasticsearch-1.7/wiki/QueryDSL#match-query)
+- [Multi Match Query](https://github.com/hyeonjae/elasticsearch-1.7/wiki/QueryDSL#multi-match-query)
+- [Bool Query](https://github.com/hyeonjae/elasticsearch-1.7/wiki/QueryDSL#bool-query)
 - Boosting Query
 - Common Terms Query
 - Constant Score Query
