@@ -175,6 +175,40 @@ type을 지정할 수 있는데, 종류는 다음과 같다.
 'best_fields' 대신 'cross_fields'를 사용한다.
 
 ##### Bool Query
+
+여러 쿼리들을 조합한다.
+ - must: 반드시 매칭되어야 한다.
+ - should: `minimum_should_match`에 영향을 주는 옵션이다.
+ - must_not: 반드시 매칭되지 않아야 한다.
+
+사용법은 아래와 같다.
+```json
+{
+    "bool" : {
+        "must" : {
+            "term" : { "user" : "kimchy" }
+        },
+        "must_not" : {
+            "range" : {
+                "age" : { "from" : 10, "to" : 20 }
+            }
+        },
+        "should" : [
+            {
+                "term" : { "tag" : "wow" }
+            },
+            {
+                "term" : { "tag" : "elasticsearch" }
+            }
+        ],
+        "minimum_should_match" : 1,
+        "boost" : 1.0
+    }
+}
+```
+"minimum_should_match"가 1이므로, "should"에서 최소 1개이상 매칭이 되어야 한다.
+
+
 ##### Boosting Query
 ##### Common Terms Query
 ##### Constant Score Query
