@@ -1,7 +1,7 @@
 # QueryDSL
 
 elasticsearch 에서 제공하는 JSON 형태로 정의한 질의어이다.
-검색 질의는 크게 두가지로 할 수 있따. Query와 Filter이다. 
+검색 질의는 크게 두가지로 할 수 있다. Query와 Filter이다. 
 Query는 검색시 스코어값을 계산하고, Filter는 Yes/No 형태로만 결과를 가져온다.
 Query는 캐싱하지 않고, Filter는 캐싱한다.
 이런저런 이유로 Filter가 속도는 빠르다. 상황에 맞게 사용하면 된다.
